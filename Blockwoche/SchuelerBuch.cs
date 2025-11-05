@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
 
 namespace Blockwoche
 {
@@ -19,9 +14,9 @@ namespace Blockwoche
         public int BuchId { get; set; }
 
 
-        public virtual Schueler Schueler { get; set; }
+        public virtual Schueler Schueler { get; set; } = null!;
 
-        public virtual Buch Buch { get; set; }
+        public virtual Buch Buch { get; set; } = null!
 
 
     }  

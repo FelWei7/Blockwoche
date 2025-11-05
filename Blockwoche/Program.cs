@@ -14,7 +14,7 @@ namespace Blockwoche
             {
                 Console.WriteLine("Welche Tabelle möchten Sie bearbeiten (1: Schueler, 2: Lehrer, 3: Buch, 4: Beenden):");
 
-                int choice = int.Parse(Console.ReadLine());
+                int choice = GetIntInput();
 
 
                 switch (choice)
@@ -43,6 +43,44 @@ namespace Blockwoche
             } while (!exitProgram);
         }
 
+        static int GetIntInput()
+        {
+            while (true)
+            {
+                try
+                {
+                    string? input = Console.ReadLine();
+                    if (string.IsNullOrWhiteSpace(input))
+                    {
+                        Console.WriteLine("Eingabe darf nicht leer sein. Bitte erneut eingeben:");
+                        continue;
+                    }
+                    return int.Parse(input);
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("Ungültige Eingabe. Bitte eine Zahl eingeben:");
+                }
+                catch (OverflowException)
+                {
+                    Console.WriteLine("Zahl ist zu groß. Bitte eine kleinere Zahl eingeben:");
+                }
+            }
+        }
+
+        static string GetStringInput()
+        {
+            while (true)
+            {
+                string? input = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(input))
+                {
+                    return input.Trim();
+                }
+                Console.WriteLine("Eingabe darf nicht leer sein. Bitte erneut eingeben:");
+            }
+        }
+
         static void SchuelerCRUD()
         {
             using (var dbContext = new BlockwocheContext())
@@ -50,7 +88,7 @@ namespace Blockwoche
                 Console.WriteLine("Schueler bearbeiten:");
                 Console.WriteLine("1: Hinzufügen, 2: Anzeigen, 3: Aktualisieren, 4: Löschen, 5: Zurück");
 
-                int schuelerAction = int.Parse(Console.ReadLine());
+                int schuelerAction = GetIntInput();
 
 
                 switch (schuelerAction)
@@ -59,7 +97,7 @@ namespace Blockwoche
                         Console.WriteLine("Schueler hinzufügen");
                         Console.WriteLine("Name:");
 
-                        string schuelerName = Console.ReadLine();
+                        string schuelerName = GetStringInput();
 
                         var newSchueler = new Schueler { Name = schuelerName };
 
@@ -71,23 +109,24 @@ namespace Blockwoche
                         Console.WriteLine("Schueler anzeigen:");
                         foreach (var schueler in dbContext.Schueler)
                         {
-                            Console.WriteLine(schueler.Name);
+                            Console.WriteLine($"ID: {schueler.Id}, Name: {schueler.Name}");
                         }
                         break;
 
                     case 3:
                         Console.WriteLine("Schueler aktualisieren:");
-                        Console.WriteLine("Name des zu aktualisierenden Schuelers:");
+                        Console.WriteLine("ID des zu aktualisierenden Schuelers:");
 
-                        string oldSchuelerName = Console.ReadLine();
+                        int schuelerIdToUpdate = GetIntInput();
 
-                        var schuelerToUpdate = dbContext.Schueler.FirstOrDefault(s => s.Name == oldSchuelerName);
+                        var schuelerToUpdate = dbContext.Schueler.FirstOrDefault(s => s.Id == schuelerIdToUpdate);
 
                         if (schuelerToUpdate != null)
                         {
+                            Console.WriteLine($"Aktueller Name: {schuelerToUpdate.Name}");
                             Console.WriteLine("Neuer Name:");
 
-                            string newSchuelerName = Console.ReadLine();
+                            string newSchuelerName = GetStringInput();
 
                             schuelerToUpdate.Name = newSchuelerName;
 
@@ -101,11 +140,11 @@ namespace Blockwoche
 
                     case 4:
                         Console.WriteLine("Schueler löschen:");
-                        Console.WriteLine("Name des zu löschenden Schuelers:");
+                        Console.WriteLine("ID des zu löschenden Schuelers:");
 
-                        string schuelerToDeleteName = Console.ReadLine();
+                        int schuelerIdToDelete = GetIntInput();
 
-                        var schuelerToDelete = dbContext.Schueler.FirstOrDefault(s => s.Name == schuelerToDeleteName);
+                        var schuelerToDelete = dbContext.Schueler.FirstOrDefault(s => s.Id == schuelerIdToDelete);
 
                         if (schuelerToDelete != null)
                         {
@@ -134,9 +173,9 @@ namespace Blockwoche
             using (var dbContext = new BlockwocheContext())
             {
                 Console.WriteLine("Lehrer bearbeiten:");
-                Console.WriteLine("Drücken Sie 1: Hinzufügen, 2: Anzeigen, 3: Aktualisieren, 4: Löschen, 5: Zurück");
+                Console.WriteLine("1: Hinzufügen, 2: Anzeigen, 3: Aktualisieren, 4: Löschen, 5: Zurück");
 
-                int lehrerAction = int.Parse(Console.ReadLine());
+                int lehrerAction = GetIntInput();
 
 
                 switch (lehrerAction)
@@ -145,7 +184,7 @@ namespace Blockwoche
                         Console.WriteLine("Lehrer hinzufügen");
                         Console.WriteLine("Name:");
 
-                        string lehrerName = Console.ReadLine();
+                        string lehrerName = GetStringInput();
 
                         var newLehrer = new Lehrer { Name = lehrerName };
 
@@ -157,23 +196,24 @@ namespace Blockwoche
                         Console.WriteLine("Lehrer anzeigen:");
                         foreach (var lehrer in dbContext.Lehrer)
                         {
-                            Console.WriteLine(lehrer.Name);
+                            Console.WriteLine($"ID: {lehrer.Id}, Name: {lehrer.Name}");
                         }
                         break;
 
                     case 3:
                         Console.WriteLine("Lehrer aktualisieren:");
-                        Console.WriteLine("Name des zu aktualisierenden Lehrers:");
+                        Console.WriteLine("ID des zu aktualisierenden Lehrers:");
 
-                        string oldLehrerName = Console.ReadLine();
+                        int lehrerIdToUpdate = GetIntInput();
 
-                        var lehrerToUpdate = dbContext.Lehrer.FirstOrDefault(l => l.Name == oldLehrerName);
+                        var lehrerToUpdate = dbContext.Lehrer.FirstOrDefault(l => l.Id == lehrerIdToUpdate);
 
                         if (lehrerToUpdate != null)
                         {
+                            Console.WriteLine($"Aktueller Name: {lehrerToUpdate.Name}");
                             Console.WriteLine("Neuer Name:");
 
-                            string newLehrerName = Console.ReadLine();
+                            string newLehrerName = GetStringInput();
 
                             lehrerToUpdate.Name = newLehrerName;
 
@@ -187,11 +227,11 @@ namespace Blockwoche
 
                     case 4:
                         Console.WriteLine("Lehrer löschen:");
-                        Console.WriteLine("Name des zu löschenden Lehrers:");
+                        Console.WriteLine("ID des zu löschenden Lehrers:");
 
-                        string lehrerToDeleteName = Console.ReadLine();
+                        int lehrerIdToDelete = GetIntInput();
 
-                        var lehrerToDelete = dbContext.Lehrer.FirstOrDefault(l => l.Name == lehrerToDeleteName);
+                        var lehrerToDelete = dbContext.Lehrer.FirstOrDefault(l => l.Id == lehrerIdToDelete);
 
                         if (lehrerToDelete != null)
                         {
@@ -221,7 +261,7 @@ namespace Blockwoche
                 Console.WriteLine("Buch bearbeiten:");
                 Console.WriteLine("1: Hinzufügen, 2: Anzeigen, 3: Aktualisieren, 4: Löschen, 5: Zurück");
 
-                int buchAction = int.Parse(Console.ReadLine());
+                int buchAction = GetIntInput();
 
                 switch (buchAction)
                 {
@@ -229,7 +269,7 @@ namespace Blockwoche
                         Console.WriteLine("Buch hinzufügen");
                         Console.WriteLine("Name:");
 
-                        string buchName = Console.ReadLine();
+                        string buchName = GetStringInput();
 
                         var newBuch = new Buch { Name = buchName };
 
@@ -241,23 +281,24 @@ namespace Blockwoche
                         Console.WriteLine("Buch anzeigen:");
                         foreach (var buch in dbContext.Buch)
                         {
-                            Console.WriteLine(buch.Name);
+                            Console.WriteLine($"ID: {buch.Id}, Name: {buch.Name}");
                         }
                         break;
 
                     case 3:
                         Console.WriteLine("Buch aktualisieren:");
-                        Console.WriteLine("Name des zu aktualisierenden Buchs:");
+                        Console.WriteLine("ID des zu aktualisierenden Buchs:");
 
-                        string oldBuchName = Console.ReadLine();
+                        int buchIdToUpdate = GetIntInput();
 
-                        var buchToUpdate = dbContext.Buch.FirstOrDefault(b => b.Name == oldBuchName);
+                        var buchToUpdate = dbContext.Buch.FirstOrDefault(b => b.Id == buchIdToUpdate);
 
                         if (buchToUpdate != null)
                         {
+                            Console.WriteLine($"Aktueller Name: {buchToUpdate.Name}");
                             Console.WriteLine("Neuer Name:");
 
-                            string newBuchName = Console.ReadLine();
+                            string newBuchName = GetStringInput();
 
                             buchToUpdate.Name = newBuchName;
 
@@ -271,11 +312,11 @@ namespace Blockwoche
 
                     case 4:
                         Console.WriteLine("Buch löschen:");
-                        Console.WriteLine("Name des zu löschenden Buchs:");
+                        Console.WriteLine("ID des zu löschenden Buchs:");
 
-                        string buchToDeleteName = Console.ReadLine();
+                        int buchIdToDelete = GetIntInput();
 
-                        var buchToDelete = dbContext.Buch.FirstOrDefault(b => b.Name == buchToDeleteName);
+                        var buchToDelete = dbContext.Buch.FirstOrDefault(b => b.Id == buchIdToDelete);
 
                         if (buchToDelete != null)
                         {
